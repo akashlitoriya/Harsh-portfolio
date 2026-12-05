@@ -12,6 +12,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@hostinger/mail-sdk": "^1.19.6",
     "bcryptjs": "^2.4.3",
     "cloudinary": "^2.0.0",
     "cors": "^2.8.5",
@@ -22,8 +23,8 @@
     "jsonwebtoken": "^9.0.2",
     "masterpager": "^1.0.1",
     "mongoose": "^8.1.1",
-    "multer": "^1.4.5-lts.1",
-    "nodemailer": "^8.0.4",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.3",
     "nodemon": "^3.0.3",
     "uuid4": "^2.0.3"
   }
