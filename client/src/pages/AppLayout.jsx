@@ -14,36 +14,10 @@ import LogoLoader from "../components/LogoLoader";
 const AppLayout = () => {
   const [currentSection, setCurrentSection] = useState(0);
   const containerRef = useRef();
-  const sectionsRef = useRef([]);
   const dispatch = useDispatch();
   const [mobileBg, setMobileBg] = useState(null);
   const [bg, setBg] = useState(null);
   const { loading } = useSelector((state) => state.loader);
-
-  // Scroll to a specific section
-  const scrollToSection = (index) => {
-    const section = sectionsRef.current[index];
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  // Handle scroll to update current section
-  const handleScroll = (e) => {
-    if (e.deltaY > 0) {
-      // Scroll down
-      if (currentSection < sectionsRef.current.length - 1) {
-        setCurrentSection((prev) => prev + 1);
-        scrollToSection(currentSection + 1);
-      }
-    } else {
-      // Scroll up
-      if (currentSection > 0) {
-        setCurrentSection((prev) => prev - 1);
-        scrollToSection(currentSection - 1);
-      }
-    }
-  };
 
   // Fetch background data
   async function handlefetchBackground() {
@@ -81,14 +55,13 @@ const AppLayout = () => {
     loadData();
 
     const handleScrollEvent = () => {
-      const scrollTop = containerRef.current.scrollTop;
-      const sectionHeight = window.innerHeight;
-      const newIndex = Math.round(scrollTop / sectionHeight);
+      const { scrollTop, clientHeight } = containerRef.current;
+      const newIndex = Math.round(scrollTop / clientHeight);
       setCurrentSection(newIndex);
     };
 
     const container = containerRef.current;
-    container.addEventListener("scroll", handleScrollEvent);
+    container.addEventListener("scroll", handleScrollEvent, { passive: true });
     console.log("USE EFFECT CALLED");
 
     return () => {
@@ -98,7 +71,7 @@ const AppLayout = () => {
   }, [dispatch]);
 
   return (
-    <div className="flex flex-row w-screen h-screen bg-backdrop text-gray-300 font-Montserrat overflow-hidden">
+    <div className="flex flex-row w-screen h-screen h-dvh bg-backdrop text-gray-300 font-Montserrat overflow-hidden">
       {mobileBg &&
         (mobileBg.bgType === "Video" ? (
           <video
@@ -142,22 +115,21 @@ const AppLayout = () => {
       {/* Pages */}
       <div
         ref={containerRef}
-        onWheel={handleScroll}
-        className="h-full w-full overflow-y-scroll snap-y snap-mandatory"
+        className="h-full w-full overflow-y-scroll overscroll-y-contain snap-y snap-mandatory"
       >
-        <div ref={(el) => (sectionsRef.current[0] = el)}>
+        <div className="snap-start snap-always">
           <Home />
         </div>
-        <div ref={(el) => (sectionsRef.current[1] = el)}>
+        <div className="snap-start snap-always">
           <Work />
         </div>
-        <div ref={(el) => (sectionsRef.current[2] = el)}>
+        <div className="snap-start snap-always">
           <AboutMe />
         </div>
-        <div ref={(el) => (sectionsRef.current[3] = el)}>
+        <div className="snap-start snap-always">
           <Testimonial />
         </div>
-        <div ref={(el) => (sectionsRef.current[4] = el)}>
+        <div className="snap-start snap-always">
           <Contact />
         </div>
       </div>
