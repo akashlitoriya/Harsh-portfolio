@@ -22,7 +22,7 @@
     "express-validator": "^7.1.0",
     "jsonwebtoken": "^9.0.2",
     "masterpager": "^1.0.1",
-    "mongoose": "^8.1.1",
+    "mongoose": "^9.13.6",
     "multer": "^2.5.0",
     "nodemailer": "^10.6.3",
     "nodemon": "^3.0.3",
